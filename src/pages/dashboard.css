@@ -1,0 +1,123 @@
+
+
+ .modal-dialog{
+   
+     backdrop-filter: blur(10px);
+     border-radius: 20px;
+ }
+ .modal{
+    background-color: #00000066;
+ }
+
+/*
+ .fade .modal-backdrop {
+    --bs-backdrop-bg: #c74242;
+    --bs-backdrop-opacity: 0.9;
+    background-color: #d15e5e;
+ } */
+
+ /* .modal-backdrop.fade{
+    opacity: 0.7;
+ } */
+
+ 
+ .modalcontent{
+        /* opacity: 1; */
+        /* background-color: aqua; */
+        /* background-color: rgba(227, 225, 237, 0.637); */
+       
+        color: rgb(254, 255, 247); 
+        /* 50% opaque white background */
+  /* Fallback for very old browsers (optional) */
+ 
+        /* border-radius: 8%; */
+
+
+
+        /* 1. Semi-transparent background color (adjust opacity as needed) */
+   background-color: rgba(255, 255, 255, 0.15); /* White with 15% opacity */
+  
+   /* 2. The core blur effect */
+   /* backdrop-filter: blur(10px);  */
+   /* Vendor prefix for Safari support */
+   /* -webkit-backdrop-filter: blur(10px);  */
+
+   /* 3. Optional styling for depth */
+   border-radius: 15px; 
+   /* border: 3px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+
+   border-style: solid;
+   border-width: 4px;
+
+   /* Then, set specific colors for each side */
+   border-top-color: rgb(96, 47, 117 ,0.8);
+   border-right-color:rgb(34, 25, 115 , 0.8 );
+   border-bottom-color: rgba(96, 47, 117, 0.8);
+   border-left-color:rgb(255, 145, 187 ,0.6);
+
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Soft shadow for elevation */
+
+   /* Ensure content inside the div is readable */
+   padding: 20px;
+   border-radius: 20px;
+ } 
+
+ .modal-content {
+        border-radius: 20px !important;
+        /* background-color:  rgba(185, 109, 109, 0.637);  */
+        background-color: unset !important;
+        /* filter: blur(3px); */
+ }
+ .sidediv{
+     backdrop-filter: blur(10px);
+     background-color: rgba(255, 255, 255, 0.15);
+     color: rgb(254, 255, 247);
+     border-radius: 15px;
+     padding-left: 5%;
+     margin-top: 2%;
+
+
+     border-style: solid;
+     border-width: 4px;
+
+      /* Then, set specific colors for each side */
+      border-top-color: rgb(96, 47, 117 ,0.8);
+      border-bottom-color: rgba(96, 47, 117, 0.8);
+      border-left-color: rgb(34, 25, 115 , 0.8 );
+      border-right-color: rgb(255, 145, 187 ,0.6);
+ } 
+
+ .navbar{
+     backdrop-filter: blur(10px);
+     background-color: rgba(255, 255, 255, 0.15);
+     color: rgb(254, 255, 247);
+     border-radius: 15px;
+
+     border-style: solid;
+     border-width: 4px;
+
+   /* Then, set specific colors for each side */
+      border-top-color: rgb(96, 47, 117 ,0.8);
+      border-bottom-color: rgba(96, 47, 117, 0.8);
+      border-left-color: rgb(34, 25, 115 , 0.8 );
+      border-right-color: rgb(255, 145, 187 ,0.6);
+ }
+
+ .modal-header .btn-close{
+    color: #ffffff7d ;
+ } 
+
+ .dashdiv{
+    background-image:url("src/assets/7633.jpg");
+    background-repeat: no-repeat;
+    /* Optional: Add other background styles */
+    background-size: cover; 
+    min-height: max-content;
+   
+ }
+
+ .card{
+    border-radius: 15px;
+ }
+
+ 
