@@ -131,7 +131,7 @@ const AllSong = () => {
     <>
     <div className="card shadow mt-5 mx-4 tabledivsong">
       <div className="card-header">
-        <h4 className=" fw-bold ">Songs List</h4>
+        <h4 className=" fw-bold text-light ">Songs List</h4>
       </div>
 
       <div className="card-body">

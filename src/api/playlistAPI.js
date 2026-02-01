@@ -12,7 +12,18 @@ export const PlaysList = (data)=>{
     return axiosInstance.get("play/playlists" ,data)
 }
 
+//get playlist of one user
+export const PlaysListUser = (data)=>{
+  return axiosInstance.get("play/playlistsuser" ,data)
+}
+
 //upadte playlist
 export const updatePlaylist = (id,data)=>{
     return axiosInstance.put(`play/playlists/${id}` , data)
 }
+
+//get playlist ♥
+export const playlistfav = ()=>{
+   return axiosInstance.get(`play/playlistsuser`)
+}
+

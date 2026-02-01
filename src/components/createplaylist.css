@@ -109,7 +109,7 @@
 
  .tablediv{
     color: #fff; 
-      background-color: rgba(255, 255, 255, 0.15) !important; 
+      background-color: rgba(255, 255, 255, 0.34) !important; 
       backdrop-filter: blur(10px);
 
       border-style: solid;
@@ -131,15 +131,22 @@
 .table,
 .table th,
 .table td {
-  background-color: rgba(255, 255, 255, 0.15) !important;
+  /* background-color: rgba(255, 255, 255, 0.15) !important; */
+  background-color: unset !important;
+
   color: #fff !important;
 }
 
-
+.tabledivsongmain{
+      background-color: unset !important;
+      border: none !important;
+      border-color: none !important;
+}
  .tabledivsong{
     color: #fff; 
-      background-color: rgba(255, 255, 255, 0.15) !important; 
+      background-color: rgba(255, 255, 255, 0.25) !important; 
       backdrop-filter: blur(10px);
+      padding: 0 !important;
 
       border-style: solid;
       border-width: 4px !important;
@@ -239,4 +246,18 @@
       border-bottom-color: rgba(96, 47, 117, 0.8);
       border-left-color: rgb(34, 25, 115 , 0.8 );
       border-right-color: rgb(255, 145, 187 ,0.6);
+ }
+
+
+ .playlistdiv{
+   border-radius: 15px;
+   background-color: rgba(255, 255, 255, 0.25) !important; 
+    border-style: solid;
+    border-width: 4px;
+
+/* Then, set specific colors for each side */
+   border-top-color: rgb(96, 47, 117 ,0.8);
+   border-bottom-color: rgba(96, 47, 117, 0.8);
+   border-left-color: rgb(34, 25, 115 , 0.8 );
+   border-right-color: rgb(255, 145, 187 ,0.6);
  }

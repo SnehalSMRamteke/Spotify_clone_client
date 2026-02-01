@@ -42,6 +42,12 @@ export const favDelete = (id)=>{
 }
 
 
+//craete playlist by user
+export const AddplaylistUser = (data)=>{
+  return axiosInstance.post(`song/addplaylistUser` , data)
+}
+
+
 // export const saveSong = (formData) => {
 //   return axios.post("/songs", formData, {
 //     headers: {

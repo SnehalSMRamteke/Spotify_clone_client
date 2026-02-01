@@ -3,6 +3,7 @@ import { SongsList } from '../api/songAPI';
 import { toast } from 'react-toastify';
 import { HiOutlineMusicNote } from 'react-icons/hi';
 import { getloggedUser } from '../api/userAPI';
+import { Modal } from 'react-bootstrap';
 
 const Search = ({searchquery}) => {
 
@@ -116,6 +117,28 @@ const Search = ({searchquery}) => {
                 )}
       
             
+
+
+      <Modal show={showPlayer} onHide={() => setShowPlayer(false)} size="md" >
+              <div className='modalmain'>
+              <Modal.Header closeButton  >
+                <Modal.Title>{currentSong?.song}</Modal.Title>
+              </Modal.Header>
+              <div style={{objectFit: "cover", justifySelf:"center"}} >
+                 <img src={currentSong?.songImage} alt={currentSong?.song} width={200} height={200} style={{ borderRadius: "20%"}} />
+              </div>
+              
+              <Modal.Body className="text-center ">
+                <p className="">
+                  Artist : {currentSong?.artist}
+                </p>
+
+                {currentSong?.audiofile && (
+                  <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} />
+                )}
+              </Modal.Body>
+            </div>
+        </Modal>
     </div>
   )
 }
