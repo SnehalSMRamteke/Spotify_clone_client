@@ -73,72 +73,69 @@ const Search = ({searchquery}) => {
   return (
     <div>
 
-
-
        {/* Search song/artist Section */}
-                {filteredSongs.length === 0 ? (
-                    <p className="text-center">No Songs found .... </p>
-                  ) : (
-                    <div> 
-                        {/* Songs Section */}
-                <section className="p-4">
-                  <h4 className="mb-3"> Songs</h4>
-                  <div className="row g-4 popsong mt-1 pb-4">
-                      
-                      {filteredSongs.map(song => (
-                        // <div key={song._id} song={song} >
-                        //   <h6 className="card-title mb-0"> {song.song} - {song.artist}</h6>
-                        // </div>
-      
-                      <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={song._id} onClick={() => playSong(song)}>
-                        <div className="card song-card bg-black text-white h-100">
-                          <div className="card-img-top bg-secondary d-flex align-items-center justify-content-center" style={{ height: 140 }}>
-                            
-                             {/* Play Overlay */}
-                            <div className="play-btn">
-                              <HiOutlineMusicNote size={30}  />
-                            </div>
-                            {/* <HiOutlineMusicNote size={38} /> */}
-                             <img src={song?.songImage} alt={song?.song} width={160} height={130} className="song-image"   />
-                          
-                          </div>
-                          <div className="card-body p-2">
-                            <h6 className="card-title mb-0"> {song.song}</h6>
-                            <small className="text-secondary"> {song.artist}</small>
-                          </div>
-                        </div>
-                      </div>
-      
-                      ))}
-                    </div>
-      
-                </section>
-                 </div>
-                )}
-      
-            
+        {filteredSongs.length === 0 ? (
+          <p className="text-center">No Songs found .... </p>
+        ) : (
+        
+          <div>
+            {/* Songs Section */}
+            <section className="p-4">
+              <h4 className="mb-3"> Songs</h4>
+              <div className="row g-4 popsong mt-1 pb-4">
 
+                {filteredSongs.map(song => (
+                  // <div key={song._id} song={song} >
+                  //   <h6 className="card-title mb-0"> {song.song} - {song.artist}</h6>
+                  // </div>
+
+                  <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={song._id} onClick={() => playSong(song)}>
+                    <div className="card song-card bg-black text-white h-100">
+                      <div className="card-img-top bg-secondary d-flex align-items-center justify-content-center" style={{ height: 140 }}>
+
+                        {/* Play Overlay */}
+                        <div className="play-btn">
+                          <HiOutlineMusicNote size={30} />
+                        </div>
+                        {/* <HiOutlineMusicNote size={38} /> */}
+                        <img src={song?.songImage} alt={song?.song} width={160} height={130} className="song-image" />
+
+                      </div>
+                      <div className="card-body p-2">
+                        <h6 className="card-title mb-0"> {song.song}</h6>
+                        <small className="text-secondary"> {song.artist}</small>
+                      </div>
+                    </div>
+                  </div>
+
+                ))}
+              </div>
+
+            </section>
+          </div>
+        )}
+      
 
       <Modal show={showPlayer} onHide={() => setShowPlayer(false)} size="md" >
-              <div className='modalmain'>
-              <Modal.Header closeButton  >
-                <Modal.Title>{currentSong?.song}</Modal.Title>
-              </Modal.Header>
-              <div style={{objectFit: "cover", justifySelf:"center"}} >
-                 <img src={currentSong?.songImage} alt={currentSong?.song} width={200} height={200} style={{ borderRadius: "20%"}} />
-              </div>
-              
-              <Modal.Body className="text-center ">
-                <p className="">
-                  Artist : {currentSong?.artist}
-                </p>
+        <div className='modalmain'>
+          <Modal.Header closeButton  >
+            <Modal.Title>{currentSong?.song}</Modal.Title>
+          </Modal.Header>
+          <div style={{ objectFit: "cover", justifySelf: "center" }} >
+            <img src={currentSong?.songImage} alt={currentSong?.song} width={200} height={200} style={{ borderRadius: "20%" }} />
+          </div>
 
-                {currentSong?.audiofile && (
-                  <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} />
-                )}
-              </Modal.Body>
-            </div>
-        </Modal>
+          <Modal.Body className="text-center ">
+            <p className="">
+              Artist : {currentSong?.artist}
+            </p>
+
+            {currentSong?.audiofile && (
+              <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} />
+            )}
+          </Modal.Body>
+        </div>
+      </Modal>
     </div>
   )
 }

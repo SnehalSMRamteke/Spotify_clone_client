@@ -224,27 +224,27 @@ const UserPlaylist = () => {
 
     <>
     <div className="card  mt-5 mx-4 tabledivsongmain text-light">
-      <div className="card-header">
-        <h4 className=" fw-bold ">Songs List</h4>
-      </div>
+        <div className="card-header">
+          <h4 className=" fw-bold ">Songs List</h4>
+        </div>
 
-      <div className="card-body tabledivsong" >
-        {songsList.length === 0 ? (
-          <p className="text-center">No Users found</p>
-        ) : (
-          <table className="table table-bordered table-hover text-center m-0" style={{borderRadius:"25px !important"}} >
-            <thead className="table-primary">
-              <tr>
-                <th>#</th>
-                {/* <th>Created by</th> */}
-                {/* <th>Playlist </th> */}
-                <th>Song name</th>
-                <th colSpan={2} >Artist name</th>
-                <th className="w-auto">Audio/Song</th>
-                <th>Add</th>
-              </tr>
-            </thead>
-{/* 
+        <div className="card-body tabledivsong" >
+          {songsList.length === 0 ? (
+            <p className="text-center">No Users found</p>
+          ) : (
+            <table className="table table-bordered table-hover text-center m-0" style={{ borderRadius: "25px !important" }} >
+              <thead className="table-primary">
+                <tr>
+                  <th>#</th>
+                  {/* <th>Created by</th> */}
+                  {/* <th>Playlist </th> */}
+                  <th>Song name</th>
+                  <th colSpan={2} >Artist name</th>
+                  <th className="w-auto">Audio/Song</th>
+                  <th>Add</th>
+                </tr>
+              </thead>
+              {/* 
 audiofile: "1769191281767.mp3"
 createdAt: "2026-01-23T18:01:22.118Z"
 createdBy: 
@@ -263,107 +263,107 @@ __v: 0
 _id: "6973b7724dba480b833471fe"
  */}
 
-            <tbody>
-              {uniqueSongs.map((a, index) => (
-                <tr key={a._id}>
-                  <td>{index + 1}.</td>
-                  {/* <td>{a.createdBy.name}</td> */}
-                  {/* <td>{a.playlistId.playlist}</td> */}
-                  <td>{a.song}</td>
-                  <td>{a.artist}</td>
-                  <td><FaRegHeart size={25} color="red" style={{cursor:"pointer"}} onClick={() => addFavourite(a._id)} /></td>
-                  {/* http://localhost:7005/uploads/1769191281767.mp3 */}
-                  <td><audio controls className="" >
-                        <source src={a.audiofile} type="audio/mpeg" />
-                        Your browser does not support the audio element.
-                      </audio>
-                  </td>
-                  <td><BiAddToQueue size={25}  style={{cursor:"pointer"}} onClick={() => addToPlaylist(a._id)} /></td>
-                  
-                  {/* <td><Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23}/> </Button></td>
+              <tbody>
+                {uniqueSongs.map((a, index) => (
+                  <tr key={a._id}>
+                    <td>{index + 1}.</td>
+                    {/* <td>{a.createdBy.name}</td> */}
+                    {/* <td>{a.playlistId.playlist}</td> */}
+                    <td>{a.song}</td>
+                    <td>{a.artist}</td>
+                    <td><FaRegHeart size={25} color="red" style={{ cursor: "pointer" }} onClick={() => addFavourite(a._id)} /></td>
+                    {/* http://localhost:7005/uploads/1769191281767.mp3 */}
+                    <td><audio controls className="" >
+                      <source src={a.audiofile} type="audio/mpeg" />
+                      Your browser does not support the audio element.
+                    </audio>
+                    </td>
+                    <td><BiAddToQueue size={25} style={{ cursor: "pointer" }} onClick={() => addToPlaylist(a._id)} /></td>
+
+                    {/* <td><Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23}/> </Button></td>
 
                   <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23}/> </Button></td>
                                  */}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
     </div>
 
 
-        <div>
-          <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false}  >
-          
-                  <Modal.Header closeButton>
-                    <Modal.Title>Edit User details</Modal.Title>
-                  </Modal.Header>
-                  <Modal.Body>
-                      <Form  onSubmit={handleEditSubmit}>
+      <div>
+        <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false}  >
 
-                      <div  style={{ justifySelf:"center" ,position:"relative"}}>
-                        
-                            <img src={preview || imagePath} alt="profile" className="rounded-circle border"
-                            width="200" height="200" style={{ objectFit: "cover" }}  />
-                            {/* Hidden File Input */}
-                            <Form.Control type="file" name="imagePath" accept="image/*" className="d-none" id="profileImageUpload"
-                             onChange={handleImageChange}/>
-                        
-                            {/* Camera Icon */}
-                            <label htmlFor="profileImageUpload">
-                              <TbCameraPlus size={35} className="bg-white rounded-circle p-1 shadow"
-                                style={{ position: "absolute", bottom: "10px", right: "10px", cursor: "pointer",  }} />
-                            </label>
-                      </div>
-                     
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>User Name </Form.Label>
-                         <Form.Control type="text" value={name} onChange={(e) => setName(e.target.value)}  placeholder="Name" autoFocus />
-                      </Form.Group>
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Email address</Form.Label>
-                         <Form.Control type="text" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="abc@gmail.com" autoFocus disabled />
-                      </Form.Group>
-          
-                       <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Address</Form.Label>
-                         <Form.Control type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123,city" autoFocus  />
-                        </Form.Group>
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Contact No.</Form.Label>
-                         <Form.Control type="text" value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="+91" autoFocus />
-                      </Form.Group>
-          
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Role</Form.Label>
-                         <Form.Control type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="User" autoFocus disabled />
-                      </Form.Group>
-          
-                    <div style={{justifySelf:'end'}} className=''>
-                      <Button variant="secondary" onClick={handleClose}>
-                          Cancel
-                      </Button>
-                      <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
-                    </div>
-                    </Form>
-                  </Modal.Body>
-                </Modal>
+          <Modal.Header closeButton>
+            <Modal.Title>Edit User details</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <Form onSubmit={handleEditSubmit}>
+
+              <div style={{ justifySelf: "center", position: "relative" }}>
+
+                <img src={preview || imagePath} alt="profile" className="rounded-circle border"
+                  width="200" height="200" style={{ objectFit: "cover" }} />
+                {/* Hidden File Input */}
+                <Form.Control type="file" name="imagePath" accept="image/*" className="d-none" id="profileImageUpload"
+                  onChange={handleImageChange} />
+
+                {/* Camera Icon */}
+                <label htmlFor="profileImageUpload">
+                  <TbCameraPlus size={35} className="bg-white rounded-circle p-1 shadow"
+                    style={{ position: "absolute", bottom: "10px", right: "10px", cursor: "pointer", }} />
+                </label>
               </div>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>User Name </Form.Label>
+                <Form.Control type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" autoFocus />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Email address</Form.Label>
+                <Form.Control type="text" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="abc@gmail.com" autoFocus disabled />
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Address</Form.Label>
+                <Form.Control type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123,city" autoFocus />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Contact No.</Form.Label>
+                <Form.Control type="text" value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="+91" autoFocus />
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Role</Form.Label>
+                <Form.Control type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="User" autoFocus disabled />
+              </Form.Group>
+
+              <div style={{ justifySelf: 'end' }} className=''>
+                <Button variant="secondary" onClick={handleClose}>
+                  Cancel
+                </Button>
+                <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
+              </div>
+            </Form>
+          </Modal.Body>
+        </Modal>
+      </div>
           
 
 
 
-              <div>
-          <Modal show={showplaymodal} onHide={handleClosePlaymodal} backdrop="static"  keyboard={false}  >
-              <div className=" playlistdiv">
-                  <Modal.Header closeButton>
-                    <Modal.Title className="text-light">User Playlist</Modal.Title>
-                  </Modal.Header>
-                  <Modal.Body>
-                      <Form  onSubmit={handleSubmitPlaymodal} className="text-light">
+      <div>
+        <Modal show={showplaymodal} onHide={handleClosePlaymodal} backdrop="static" keyboard={false}  >
+          <div className=" playlistdiv">
+            <Modal.Header closeButton>
+              <Modal.Title className="text-light">User Playlist</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <Form onSubmit={handleSubmitPlaymodal} className="text-light">
 
-                      {/* <div  style={{ justifySelf:"center" ,position:"relative"}}>
+                {/* <div  style={{ justifySelf:"center" ,position:"relative"}}>
                         
                             <img src={preview || imagePath} alt="profile" className="rounded-circle border"
                             width="200" height="200" style={{ objectFit: "cover" }}  />
@@ -378,10 +378,10 @@ _id: "6973b7724dba480b833471fe"
                             </label>
                       </div> */}
 
-                         <Form.Control type="hidden" value={songid} onChange={(e) => setSongId(e.target.value)} autoFocus />
-                      
-                         <Form.Label>User Playlists </Form.Label>
-                    {/* <Form.Select className="mb-3" aria-label="Default select example" value={playUserList}>
+                <Form.Control type="hidden" value={songid} onChange={(e) => setSongId(e.target.value)} autoFocus />
+
+                <Form.Label>User Playlists </Form.Label>
+                {/* <Form.Select className="mb-3" aria-label="Default select example" value={playUserList}>
                       
                         <option>Select Playlist</option>
                         <option value="1">One</option>
@@ -389,29 +389,29 @@ _id: "6973b7724dba480b833471fe"
                         <option value="3">Three</option>
                     </Form.Select> */}
 
-                    <Form.Select className="mb-3" value={playlistId}
-                      onChange={(e) => setPlaylistId(e.target.value)} >
-                      <option value="">Select Playlist</option>
+                <Form.Select className="mb-3" value={playlistId}
+                  onChange={(e) => setPlaylistId(e.target.value)} >
+                  <option value="">Select Playlist</option>
 
-                        {playUserList.map((playlists) => (
-                          <option key={playlists._id} value={playlists._id}>
-                            {playlists.playlist}  {playlists._id}
-                          </option>
-                        ))}
+                  {playUserList.map((playlists) => (
+                    <option key={playlists._id} value={playlists._id}>
+                      {playlists.playlist}  {playlists._id}
+                    </option>
+                  ))}
 
-                    </Form.Select>
+                </Form.Select>
 
-                    <div style={{justifySelf:'end'}} className=''>
-                      <Button variant="secondary" onClick={handleClosePlaymodal}>
-                          Cancel
-                      </Button>
-                      <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
-                    </div>
-                    </Form>
-                  </Modal.Body>
-                 </div>
-                </Modal>
-              </div>
+                <div style={{ justifySelf: 'end' }} className=''>
+                  <Button variant="secondary" onClick={handleClosePlaymodal}>
+                    Cancel
+                  </Button>
+                  <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
+                </div>
+              </Form>
+            </Modal.Body>
+          </div>
+        </Modal>
+      </div>
           
     </>
   );

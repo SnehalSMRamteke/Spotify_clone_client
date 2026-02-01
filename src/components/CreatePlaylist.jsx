@@ -53,24 +53,22 @@ const CreatePlaylist = () => {
             <h4 className="text-center mb-4 fw-bold text-light">
               Create Playlist
             </h4>
-              <hr className="text-light" />
+            <hr className="text-light" />
 
-            <Form onSubmit={handleSubmit}>  
-              
-                <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                    <Form.Label>Playlist Name</Form.Label>
-                    <Form.Control type="text" name="playlist" value={playlist} onChange={(e) => setPlaylist(e.target.value)} placeholder="XYZ"  className="inputform" style={{ backgroundColor: "#ffffff5e"}}  />
-                    
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                    <Form.Label>Playlist Cover</Form.Label>
-                    <Form.Control type="file" name="playlistcover" onChange={(e) => setPlaylistcover(e.target.files[0])} placeholder="XYZ"  className="inputform" style={{ backgroundColor: "#ffffff5e"}}  />
-                    
-                </Form.Group>
-             
+            <Form onSubmit={handleSubmit}>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Playlist Name</Form.Label>
+                <Form.Control type="text" name="playlist" value={playlist} onChange={(e) => setPlaylist(e.target.value)} placeholder="XYZ" className="inputform" style={{ backgroundColor: "#ffffff5e" }} />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Playlist Cover</Form.Label>
+                <Form.Control type="file" name="playlistcover" onChange={(e) => setPlaylistcover(e.target.files[0])} placeholder="XYZ" className="inputform" style={{ backgroundColor: "#ffffff5e" }} />
+              </Form.Group>
+
               <Button type="submit" variant="primary" className="w-100 py-2" disabled={loading} >
                 {loading ? <Spinner size="sm" /> : "Create Playlist"}
-              </Button> 
+              </Button>
             </Form>
           </Card.Body>
         </Card>

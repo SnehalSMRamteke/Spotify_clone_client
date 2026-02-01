@@ -113,65 +113,65 @@ const EditProfile = () => {
 
 
   return (
-     <div className='container-fluid vh-100 containdivedit text-light'>
-          <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} className='text-light modalshow' >
-              <div className="modaledit" style={{borderRadius:"20px"}}>
-                  <Modal.Header closeButton>
-                    <Modal.Title className='text-light'>Edit User details</Modal.Title>
-                  </Modal.Header>
-                  <Modal.Body className='text-light'>
-                      <Form  onSubmit={handleEditSubmit}  >
+    <div className='container-fluid vh-100 containdivedit text-light'>
+      <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} className='text-light modalshow' >
+        <div className="modaledit" style={{ borderRadius: "20px" }}>
+          <Modal.Header closeButton>
+            <Modal.Title className='text-light'>Edit User details</Modal.Title>
+          </Modal.Header>
+          <Modal.Body className='text-light'>
+            <Form onSubmit={handleEditSubmit}  >
 
-                      <div  style={{ justifySelf:"center" ,position:"relative"}}>
-                        
-                            <img src={preview || imagePath} alt="profile" className="rounded-circle border"
-                            width="200" height="200" style={{ objectFit: "cover" }}  />
-                            {/* Hidden File Input */}
-                            <Form.Control type="file" name="imagePath" accept="image/*" className="d-none" id="profileImageUpload"
-                             onChange={handleImageChange}/>
-                        
-                            {/* Camera Icon */}
-                            <label htmlFor="profileImageUpload">
-                              <TbCameraPlus size={35} className="bg-white text-dark rounded-circle p-1 shadow"
-                                style={{ position: "absolute", bottom: "10px", right: "10px", cursor: "pointer",  }} />
-                            </label>
-                      </div>
-                    
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>User Name </Form.Label>
-                         <Form.Control type="text" value={name} onChange={(e) => setName(e.target.value)}  placeholder="Name" autoFocus />
-                      </Form.Group>
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Email address</Form.Label>
-                         <Form.Control type="text" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="abc@gmail.com" autoFocus disabled />
-                      </Form.Group>
-          
-                       <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Address</Form.Label>
-                         <Form.Control type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123,city" autoFocus  />
-                        </Form.Group>
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Contact No.</Form.Label>
-                         <Form.Control type="text" value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="+91" autoFocus />
-                      </Form.Group>
-          
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Role</Form.Label>
-                         <Form.Control type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="User" autoFocus disabled />
-                      </Form.Group>
-          
-                    <div style={{justifySelf:'end'}} className=''>
-                      <Button variant="secondary" onClick={() => {navigate(`/dashboard`) }}>
-                          Cancel
-                      </Button>
-                      <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
-                    </div>
-                    </Form>
-                  </Modal.Body>
-                   </div>
-                </Modal>
-               
+              <div style={{ justifySelf: "center", position: "relative" }}>
+
+                <img src={preview || imagePath} alt="profile" className="rounded-circle border"
+                  width="200" height="200" style={{ objectFit: "cover" }} />
+                {/* Hidden File Input */}
+                <Form.Control type="file" name="imagePath" accept="image/*" className="d-none" id="profileImageUpload"
+                  onChange={handleImageChange} />
+
+                {/* Camera Icon */}
+                <label htmlFor="profileImageUpload">
+                  <TbCameraPlus size={35} className="bg-white text-dark rounded-circle p-1 shadow"
+                    style={{ position: "absolute", bottom: "10px", right: "10px", cursor: "pointer", }} />
+                </label>
               </div>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>User Name </Form.Label>
+                <Form.Control type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" autoFocus />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Email address</Form.Label>
+                <Form.Control type="text" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="abc@gmail.com" autoFocus disabled />
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Address</Form.Label>
+                <Form.Control type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="123,city" autoFocus />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Contact No.</Form.Label>
+                <Form.Control type="text" value={contactNumber} onChange={(e) => setContactNumber(e.target.value)} placeholder="+91" autoFocus />
+              </Form.Group>
+
+              <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                <Form.Label>Role</Form.Label>
+                <Form.Control type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="User" autoFocus disabled />
+              </Form.Group>
+
+              <div style={{ justifySelf: 'end' }} className=''>
+                <Button variant="secondary" onClick={() => { navigate(`/dashboard`) }}>
+                  Cancel
+                </Button>
+                <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
+              </div>
+            </Form>
+          </Modal.Body>
+        </div>
+      </Modal>
+
+    </div>
   )
 }
 

@@ -125,85 +125,85 @@ const Home = ({ searchQuery }) => {
        */}
       
 
-        {/* Songs Section */}
-          <section className="p-4">
-            <h4 className="mb-3">Popular Songs</h4>
-            <div className="row g-4 popsong mt-1 pb-4">
-               {uniqueSongs.map((a, index) => (
-                <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={index} onClick={() => playSong(a)} >
-                  <div className="card song-card bg-black text-white h-100">
-                    <div className="card-img-top bg-secondary d-flex align-items-center justify-content-center" style={{ height: 140 }}>
-                      
-                       {/* Play Overlay */}
-                      <div className="play-btn">
-                        <HiOutlineMusicNote size={30}  />
-                      </div>
-                      {/* <HiOutlineMusicNote size={38} /> */}
-                       <img src={a?.songImage} alt={a?.song} width={160} height={130} className="song-image"   />
-                    
-                    </div>
-                    <div className="card-body p-2">
-                      <h6 className="card-title mb-0"> {a.song}</h6>
-                      <small className="text-secondary"> {a.artist}</small>
-                    </div>
+      {/* Songs Section */}
+      <section className="p-4">
+        <h4 className="mb-3">Popular Songs</h4>
+        <div className="row g-4 popsong mt-1 pb-4">
+          {uniqueSongs.map((a, index) => (
+            <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={index} onClick={() => playSong(a)} >
+              <div className="card song-card bg-black text-white h-100">
+                <div className="card-img-top bg-secondary d-flex align-items-center justify-content-center" style={{ height: 140 }}>
+
+                  {/* Play Overlay */}
+                  <div className="play-btn">
+                    <HiOutlineMusicNote size={30} />
                   </div>
+                  {/* <HiOutlineMusicNote size={38} /> */}
+                  <img src={a?.songImage} alt={a?.song} width={160} height={130} className="song-image" />
+
                 </div>
-              ))}
-            </div>
-          </section> 
-
-          {/* Albums Section */}
-           <section className="p-4">
-            <h4 className="mb-3">Albums</h4>
-            <div className="row g-4 popplay mt-1  pb-4">
-                {playlists.map((a, index) => (
-                <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={index}>
-                  
-                  <div className="card album-card bg-black text-white h-100" onClick={() => navigate(`/songs/${a._id}`)}>
-                  
-                    <div className="card-img-top bg-secondary album-img d-flex align-items-center justify-content-center" style={{ height: 140 }}>
-                       
-                      {/* <img src={`${BASEURL}/vinyl-record-with-album-cover-on-package-music-retro-vintage.jpg`} alt={a?.playlist} width={145} height={140} style={{}} /> */}
-                      <img src={a?.playlistcover} alt={a?.playlist} width={145} height={140}  />
-                      
-                    </div>
-                   
-                    {/* Play button */}
-                    <div className="play-btn">
-                      <FaPlay />
-                    </div>
-                  
-                    <div className="card-body p-2">
-                      <h6 className="card-title mb-0">{a.playlist}</h6>
-                      {/* <small className="text-secondary">{a.artist}</small> */}
-                    </div>
-                  </div>
+                <div className="card-body p-2">
+                  <h6 className="card-title mb-0"> {a.song}</h6>
+                  <small className="text-secondary"> {a.artist}</small>
                 </div>
-              ))}
-            </div>
-          </section> 
-
-
-          <Modal show={showPlayer} onHide={() => setShowPlayer(false)} size="md" >
-              <div className='modalmain'>
-              <Modal.Header closeButton  >
-                <Modal.Title>{currentSong?.song}</Modal.Title>
-              </Modal.Header>
-              <div style={{objectFit: "cover", justifySelf:"center"}} >
-                 <img src={currentSong?.songImage} alt={currentSong?.song} width={200} height={200} style={{ borderRadius: "20%"}} />
               </div>
-              
-              <Modal.Body className="text-center ">
-                <p className="">
-                  Artist : {currentSong?.artist}
-                </p>
-
-                {currentSong?.audiofile && (
-                  <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} />
-                )}
-              </Modal.Body>
             </div>
-        </Modal>
+          ))}
+        </div>
+      </section> 
+
+      {/* Albums Section */}
+      <section className="p-4">
+        <h4 className="mb-3">Albums</h4>
+        <div className="row g-4 popplay mt-1  pb-4">
+          {playlists.map((a, index) => (
+            <div className="col-6 col-sm-4 col-md-3 col-lg-2" key={index}>
+
+              <div className="card album-card bg-black text-white h-100" onClick={() => navigate(`/songs/${a._id}`)}>
+
+                <div className="card-img-top bg-secondary album-img d-flex align-items-center justify-content-center" style={{ height: 140 }}>
+
+                  {/* <img src={`${BASEURL}/vinyl-record-with-album-cover-on-package-music-retro-vintage.jpg`} alt={a?.playlist} width={145} height={140} style={{}} /> */}
+                  <img src={a?.playlistcover} alt={a?.playlist} width={145} height={140} />
+
+                </div>
+
+                {/* Play button */}
+                <div className="play-btn">
+                  <FaPlay />
+                </div>
+
+                <div className="card-body p-2">
+                  <h6 className="card-title mb-0">{a.playlist}</h6>
+                  {/* <small className="text-secondary">{a.artist}</small> */}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section> 
+
+
+      <Modal show={showPlayer} onHide={() => setShowPlayer(false)} size="md" >
+        <div className='modalmain'>
+          <Modal.Header closeButton  >
+            <Modal.Title>{currentSong?.song}</Modal.Title>
+          </Modal.Header>
+          <div style={{ objectFit: "cover", justifySelf: "center" }} >
+            <img src={currentSong?.songImage} alt={currentSong?.song} width={200} height={200} style={{ borderRadius: "20%" }} />
+          </div>
+
+          <Modal.Body className="text-center ">
+            <p className="">
+              Artist : {currentSong?.artist}
+            </p>
+
+            {currentSong?.audiofile && (
+              <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} />
+            )}
+          </Modal.Body>
+        </div>
+      </Modal>
     </div>
    
   )

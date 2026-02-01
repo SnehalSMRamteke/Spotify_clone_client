@@ -111,71 +111,71 @@ const AllPlaylist = () => {
   return (
 
     <>
-    <div className="card shadow mt-5 mx-4 tablediv text-light">
-      <div className="card-header">
-        <h4 className=" fw-bold ">Songs Playlist</h4>
-      </div>
+      <div className="card shadow mt-5 mx-4 tablediv text-light">
+        <div className="card-header">
+          <h4 className=" fw-bold ">Songs Playlist</h4>
+        </div>
 
-      <div className="card-body text-light">
-        {playlists.length === 0 ? (
-          <p className="text-center text-light">No Users found</p>
-        ) : (
-          <table className="table table-bordered table-hover">
-            <thead className="table-primary">
-              <tr>
-                <th>#</th>
-                <th>Playlist name</th>
-                <th>Created by</th>
-                <th colSpan={2}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {playlists.map((a, index) => (
-                <tr key={a._id}>
-                  <td>{index + 1}.</td>
-                  <td>{a.playlist}</td>
-                  <td>{a.createdBy.name}</td>
-
-                  <td> <Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23}/> </Button></td>
-
-                  {/* <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23}/> </Button></td> */}
-                                
+        <div className="card-body text-light">
+          {playlists.length === 0 ? (
+            <p className="text-center text-light">No Users found</p>
+          ) : (
+            <table className="table table-bordered table-hover">
+              <thead className="table-primary">
+                <tr>
+                  <th>#</th>
+                  <th>Playlist name</th>
+                  <th>Created by</th>
+                  <th colSpan={2}>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+              </thead>
+              <tbody>
+                {playlists.map((a, index) => (
+                  <tr key={a._id}>
+                    <td>{index + 1}.</td>
+                    <td>{a.playlist}</td>
+                    <td>{a.createdBy.name}</td>
+
+                    <td> <Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23} /> </Button></td>
+
+                    {/* <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23}/> </Button></td> */}
+
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
-    </div>
 
 
-        <div>
-          <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} className="text-light modalplayedit" >
-            <div className="modalplayeditdiv">
-                  <Modal.Header closeButton className="text-light">
-                    <Modal.Title>Edit Playlist details</Modal.Title>
-                  </Modal.Header>
-                  
-                  <Modal.Body>
-                      <Form  onSubmit={handleEditSubmit} className="text-light">
+      <div>
+        <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} className="text-light modalplayedit" >
+          <div className="modalplayeditdiv">
+            <Modal.Header closeButton className="text-light">
+              <Modal.Title>Edit Playlist details</Modal.Title>
+            </Modal.Header>
 
-                      <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                         <Form.Label>Playlist Name </Form.Label>
-                         <Form.Control type="text" value={playlist} onChange={(e) => setPlaylist(e.target.value)}  placeholder="Name" autoFocus />
-                      </Form.Group>
-          
-                    <div style={{justifySelf:'end'}} className=''>
-                      <Button variant="secondary" onClick={handleClose}>
-                          Cancel
-                      </Button>
-                      <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
-                    </div>
-                    </Form>
-                  </Modal.Body>
-                  </div>
-                </Modal>
-              </div>
-          
+            <Modal.Body>
+              <Form onSubmit={handleEditSubmit} className="text-light">
+
+                <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                  <Form.Label>Playlist Name </Form.Label>
+                  <Form.Control type="text" value={playlist} onChange={(e) => setPlaylist(e.target.value)} placeholder="Name" autoFocus />
+                </Form.Group>
+
+                <div style={{ justifySelf: 'end' }} className=''>
+                  <Button variant="secondary" onClick={handleClose}>
+                    Cancel
+                  </Button>
+                  <Button variant="primary" className="ms-2" type='submit'>Submit</Button>
+                </div>
+              </Form>
+            </Modal.Body>
+          </div>
+        </Modal>
+      </div>
+
     </>
   );
 };
