@@ -38,9 +38,9 @@ const Profile = () => {
 
   return (
     <div className="profilediv row h-auto w-100" >
-      <Row className="justify-content-center mt-5 " style={{ height: "600px" }}>
+      <Row className="justify-content-center mt-5 text-light" style={{ height: "600px" }}>
         <Col md={6} lg={5}>
-          <Card className="profile-card shadow p-4" style={{ background: "#EBF2F2" }}>
+          <Card className="profile-card shadow p-4 text-light" style={{ background: "#EBF2F2" }}>
             <Card.Body>
 
               <div className="profile-header">
@@ -52,29 +52,29 @@ const Profile = () => {
                 </div>
 
                 <h4>{user?.name} ({user?.role})</h4>
-                <p className="text-muted">{user?.email}</p>
+                <p className="text-muted" style={{color:"#3f4245"}}>{user?.email}</p>
               </div>
 
               <hr />
 
               <div className="profile-info">
                 <div className="info-row">
-                  <span>User ID</span>
-                  <strong>{user?._id}</strong>
+                  <span style={{color:"#3f4245"}}> User ID</span>
+                  <strong>  { user?._id}</strong>
                 </div>
 
                 <div className="info-row">
-                  <span>Contact Number</span>
+                  <span style={{color:"#3f4245"}}>Contact Number</span>
                   <strong>{user?.contactNumber || "N/A"}</strong>
                 </div>
 
                 <div className="info-row">
-                  <span>Address</span>
+                  <span style={{color:"#3f4245"}}>Address</span>
                   <strong>{user?.address || "N/A"}</strong>
                 </div>
               </div>
               <div className="p-4">
-                <span style={{ right: "30px", position: "absolute", cursor: "pointer" }} className="btn" onClick={() => { navigate(`/dashboard`) }}> <IoArrowBackOutline size={30} />Back</span>
+                <span style={{ right: "30px", position: "absolute", cursor: "pointer" , color:"white"}} className="btn" onClick={() => { navigate(`/dashboard`) }}> <IoArrowBackOutline size={30} />Back</span>
               </div>
             </Card.Body>
           </Card>

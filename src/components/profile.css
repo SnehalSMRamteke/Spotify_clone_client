@@ -1,15 +1,28 @@
-
+/* 
 .profilediv{
      background-image:url("src/assets/7633.jpg");
      background-repeat: no-repeat;
-     /* Optional: Add other background styles */
+     /* Optional: Add other background styles /
      background-size: cover; 
- }
+ } */
 
  .profile-card {
-  border-radius: 16px;
+  /* border-radius: 16px;
   padding: 20px;
-  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  background: linear-gradient(135deg, #ffffff, #f8f9fa); */
+
+
+   border-radius: 15px !important;
+    backdrop-filter: blur(10px) !important;
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    border-style: solid;
+    border-width: 4px !important;
+
+   /* Then, set specific colors for each side */
+      border-top-color: rgb(96, 47, 117 ,0.8) !important;
+      border-bottom-color: rgba(96, 47, 117, 0.8) !important;
+      border-left-color: rgb(34, 25, 115 , 0.8 ) !important;
+      border-right-color: rgb(255, 145, 187 ,0.6) !important;
 }
 
 .profile-header {
@@ -50,3 +63,17 @@
   justify-content: center;
   margin-top: 100px;
 }
+
+ .profilediv{
+   background-color: #3C0655;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 1000'%3E%3Cg fill-opacity='0.92'%3E%3Ccircle fill='%233C0655' cx='50' cy='0' r='50'/%3E%3Cg fill='%2342075d' %3E%3Ccircle cx='0' cy='50' r='50'/%3E%3Ccircle cx='100' cy='50' r='50'/%3E%3C/g%3E%3Ccircle fill='%23480865' cx='50' cy='100' r='50'/%3E%3Cg fill='%234f096d' %3E%3Ccircle cx='0' cy='150' r='50'/%3E%3Ccircle cx='100' cy='150' r='50'/%3E%3C/g%3E%3Ccircle fill='%23550a75' cx='50' cy='200' r='50'/%3E%3Cg fill='%235c0b7d' %3E%3Ccircle cx='0' cy='250' r='50'/%3E%3Ccircle cx='100' cy='250' r='50'/%3E%3C/g%3E%3Ccircle fill='%23630c85' cx='50' cy='300' r='50'/%3E%3Cg fill='%23690d8d' %3E%3Ccircle cx='0' cy='350' r='50'/%3E%3Ccircle cx='100' cy='350' r='50'/%3E%3C/g%3E%3Ccircle fill='%23700e96' cx='50' cy='400' r='50'/%3E%3Cg fill='%23770f9e' %3E%3Ccircle cx='0' cy='450' r='50'/%3E%3Ccircle cx='100' cy='450' r='50'/%3E%3C/g%3E%3Ccircle fill='%237e10a7' cx='50' cy='500' r='50'/%3E%3Cg fill='%238611af' %3E%3Ccircle cx='0' cy='550' r='50'/%3E%3Ccircle cx='100' cy='550' r='50'/%3E%3C/g%3E%3Ccircle fill='%238d11b8' cx='50' cy='600' r='50'/%3E%3Cg fill='%239412c1' %3E%3Ccircle cx='0' cy='650' r='50'/%3E%3Ccircle cx='100' cy='650' r='50'/%3E%3C/g%3E%3Ccircle fill='%239c12c9' cx='50' cy='700' r='50'/%3E%3Cg fill='%23a413d2' %3E%3Ccircle cx='0' cy='750' r='50'/%3E%3Ccircle cx='100' cy='750' r='50'/%3E%3C/g%3E%3Ccircle fill='%23ab13db' cx='50' cy='800' r='50'/%3E%3Cg fill='%23b313e4' %3E%3Ccircle cx='0' cy='850' r='50'/%3E%3Ccircle cx='100' cy='850' r='50'/%3E%3C/g%3E%3Ccircle fill='%23bb13ed' cx='50' cy='900' r='50'/%3E%3Cg fill='%23c313f6' %3E%3Ccircle cx='0' cy='950' r='50'/%3E%3Ccircle cx='100' cy='950' r='50'/%3E%3C/g%3E%3Ccircle fill='%23CB13FF' cx='50' cy='1000' r='50'/%3E%3C/g%3E%3C/svg%3E");
+   background-attachment: fixed;
+   background-size: contain;
+   
+
+    margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+ }

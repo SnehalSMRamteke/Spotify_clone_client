@@ -7,7 +7,7 @@ export const saveSong = (formData) => {
   }},);
 };
 
-//get songs
+//get songs all
 export const SongsList = (data)=>{
     return axiosInstance.get("song/songs" ,data)
 }
@@ -22,6 +22,12 @@ export const SongById = ( id)=>{
 export const updateSong = ( id ,data)=>{
     return axiosInstance.put(`song/songs/${id}` , data)
 }
+
+//delete song
+export const userSongdelete = (id ,data)=>{
+    return axiosInstance.delete(`song/songs/${id}` , data)
+}
+
 
 //add song ♥
 export const favourites = ( id)=>{

@@ -47,7 +47,6 @@
     backdrop-filter: blur(10px);
     border-radius: 15px;
 
-
     border-style: solid;
     border-width: 4px;
 
@@ -92,7 +91,7 @@
 .play-btn {
   position: absolute;
   bottom: 90px;
-  right: 50px;
+  right: 40%;
   width: 40px;
   height: 40px;
   background: #1db954;

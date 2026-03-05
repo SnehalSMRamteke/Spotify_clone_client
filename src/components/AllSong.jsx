@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 //import { doctorList, updateUser, userDelete, userList } from "../api/userAPI";
 import { Button, Form, Modal } from "react-bootstrap";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaRegPlayCircle } from "react-icons/fa";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import { TbCameraPlus } from "react-icons/tb";
 import { SongsList, updateSong } from "../api/songAPI";
@@ -26,6 +26,10 @@ const AllSong = () => {
 
   const handleClose = () => setShow(false);
   // const handleShow = () => setShow(true);
+
+  const [showmusic, setShowmusic] = useState(false);
+    //const [showPlayer, setShowPlayer] = useState(false);
+  const [currentSong, setCurrentSong] = useState(null);
 
   const fetchSongs = async () => {
     try {
@@ -120,6 +124,13 @@ const AllSong = () => {
     setIsPlaying(!isPlaying);
   }
 
+
+   const Showmusic = (song) => {
+      setCurrentSong(song);
+      setShowmusic(true);
+  };
+
+
   useEffect(() => {
     fetchSongs();
   }, []);
@@ -144,9 +155,9 @@ const AllSong = () => {
                   <th>#</th>
                   <th>Created by</th>
                   <th>Playlist </th>
-                  <th>Song name</th>
+                  <th colSpan={2}> Songs</th>
                   <th>Artist name</th>
-                  <th style={{ width: "25%" }}>Audio/Song</th>
+                  {/* <th style={{ width: "25%" }}>Audio/Song</th> */}
                   <th colSpan={2}>Actions</th>
                 </tr>
               </thead>
@@ -175,14 +186,17 @@ _id: "6973b7724dba480b833471fe"
                     <td>{index + 1}.</td>
                     <td>{a.createdBy.name}</td>
                     <td>{a.playlistId.playlist}</td>
+                     <td>
+                      {/* <audio controls className="w-100">
+                      <source src={a.audiofile} type="audio/mpeg" />
+                      Your browser does not support the audio element.
+                    </audio> */}
+                     <FaRegPlayCircle color="#1db954" size={30} onClick={() => Showmusic(a)} />
+                    </td>
                     <td>{a.song}</td>
                     <td>{a.artist}</td>
                     {/* http://localhost:7005/uploads/1769191281767.mp3 */}
-                    <td><audio controls className="w-100">
-                      <source src={a.audiofile} type="audio/mpeg" />
-                      Your browser does not support the audio element.
-                    </audio>
-                    </td>
+                   
                     <td><Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23} /> </Button></td>
 
                     {/* <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23}/> </Button></td>
@@ -197,12 +211,12 @@ _id: "6973b7724dba480b833471fe"
 
 
       <div>
-        <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false}  >
-
-          <Modal.Header closeButton>
+        <Modal show={show} onHide={handleClose} backdrop="static" keyboard={false} className="allsongmodal">
+          <div className="allsongmodaldiv" style={{backdropFilter:"blur(10px)"}}>
+          <Modal.Header closeButton className="text-light">
             <Modal.Title>Edit Songs details</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className="text-light">
             <Form onSubmit={handleEditSubmit}>
 
               {/* <div  style={{ justifySelf:"center" ,position:"relative"}}>
@@ -237,8 +251,50 @@ _id: "6973b7724dba480b833471fe"
               </div>
             </Form>
           </Modal.Body>
+          </div>
         </Modal>
       </div>
+
+
+
+
+
+
+
+      <Modal show={showmusic} onHide={() => setShowmusic(false)} dialogClassName="modal-100w" className="playlistmodal" 
+              style={{maxWidth:"900px"}} centered>
+      
+             <div className="playlistmodaldiv" style={{backdropFilter:"blur(10px)"}}>
+              {/* <Modal.Header closeButton>
+                <Modal.Title id="example-custom-modal-styling-title text-light">
+                  {currentSong?.song}
+                  <h6>Artist : {currentSong?.artist}</h6>
+                </Modal.Title>
+              </Modal.Header> */}
+              <Modal.Body className="text-light d-flex" style={{alignItems: "center"}} closeButton>
+                <div  className="ms-4">
+                  <img src={currentSong?.songImage} alt="songimage" style={{width:"100px"}}/>
+                  {/* <h5>{currentSong?.song}</h5>
+                  <h6>Artist : {currentSong?.artist}</h6> */}
+                </div>
+                <div className="ms-4">
+                  
+                  <h5>{currentSong?.song}</h5>
+                  <h6>Artist : {currentSong?.artist}</h6>
+                </div>
+                
+                <div className="ms-4 w-100">
+                    {/* <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} /> */}
+                    {currentSong?.audiofile && (
+                      <audio controls className="w-75">
+                        <source src={currentSong.audiofile} type="audio/mpeg" />
+                        Your browser does not support the audio element.
+                      </audio>
+                    )}
+                </div>
+              </Modal.Body>
+              </div>
+            </Modal>
 
     </>
   );

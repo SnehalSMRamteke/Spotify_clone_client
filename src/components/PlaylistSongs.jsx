@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Button, Form, Modal } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaRegPlayCircle } from "react-icons/fa";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import { TbCameraPlus } from "react-icons/tb";
 import { PlaysList } from "../api/playlistAPI";
 import { Outlet } from "react-router-dom";
-import { SongById } from "../api/songAPI";
+import { SongById, userSongdelete } from "../api/songAPI";
 import './createplaylist.css'
 import { IoArrowBackOutline } from "react-icons/io5";
 
@@ -26,14 +26,19 @@ const PlaylistSongs = () => {
   const [imageFile, setImageFile] = useState(null);
   const [playlistname, setPlaylistname] = useState("");
 
- // const [id, setId] = useState(null);
+  const [uid, setUId] = useState(null);
   const [preview, setPreview] = useState("");
   const [songsbyId, setSongsbyId] = useState([]);
-const navigate = useNavigate()
+  const navigate = useNavigate()
   const handleClose = () => setShow(false);
   // const handleShow = () => setShow(true);
 
   const { id } = useParams();
+
+
+  const [showmusic, setShowmusic] = useState(false);
+  //const [showPlayer, setShowPlayer] = useState(false);
+  const [currentSong, setCurrentSong] = useState(null);
 
   const fetchPlaylist = async () => {
     
@@ -103,7 +108,7 @@ const navigate = useNavigate()
 
   const handleShow = (user) => {
   
-        setId(user._id);
+        setUId(user._id);
         setName(user.name);
         setEmail(user.email);
         setAddress(user.address);
@@ -115,9 +120,10 @@ const navigate = useNavigate()
       console.log("modal", user.name, user.email ,user._id) ;
     }
 
-    const deleteUser = async (userId) => {
+    const Songdelete = async (songid) => {
       try {
-          const res = await userDelete(userId);
+        console.log(songid , "aaaaaaaaaaaaaaaaa")
+          const res = await userSongdelete(songid);
           console.log(">>>", res.data);
           toast.success( res.data.msg)
           fetchPlaylist();
@@ -126,6 +132,12 @@ const navigate = useNavigate()
           console.log("error ", error);
       }
     }
+
+
+   const Showmusic = (song) => {
+      setCurrentSong(song);
+      setShowmusic(true);
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -155,9 +167,9 @@ const navigate = useNavigate()
                 <thead className="table-primary ">
                   <tr className="">
                     <th>#</th>
-                    <th>Song name</th>
+                    <th colSpan={2}>Song</th>
                     <th>Artist name</th>
-                    <th>Audio/Song</th>
+                    {/* <th>Audio/Song</th> */}
                     <th colSpan={2}>Actions</th>
                   </tr>
                 </thead>
@@ -165,17 +177,19 @@ const navigate = useNavigate()
                   {songsbyId.map((a, index) => (
                     <tr key={a._id}>
                       <td>{index + 1}.</td>
+                       <td className="text-center">
+                      {/* <audio controls className="w-100">
+                        <source src={a.audiofile} type="audio/mpeg" />
+                         Your browser does not support the audio element.
+                      </audio> */}
+                      <FaRegPlayCircle color="#1db954" size={30} onClick={() => Showmusic(a)} />
+
+                      </td>
                       <td>{a.song}</td>
                       <td>{a.artist}</td>
-                      <td><audio controls className="w-100">
-                        <source src={a.audiofile} type="audio/mpeg" />
-                        Your browser does not support the audio element.
-                      </audio>
-                      </td>
-
-                      <td> <Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23} /> </Button></td>
-
-                      <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23} /> </Button></td>
+                     
+                      {/* <td><Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23} /> </Button></td> */}
+                      <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => Songdelete(a._id)} size={23} /> </Button></td>
 
                     </tr>
                   ))}
@@ -244,6 +258,49 @@ const navigate = useNavigate()
           </Modal>
         </div>
       </div>
+
+
+
+
+      {/* <Button variant="primary" onClick={() => setShow(true)}>
+        Custom Width Modal
+      </Button> */}
+
+      <Modal show={showmusic} onHide={() => setShowmusic(false)} dialogClassName="modal-100w" className="playlistmodal" 
+        style={{maxWidth:"900px"}} centered>
+
+       <div className="playlistmodaldiv" style={{backdropFilter:"blur(10px)"}}>
+        {/* <Modal.Header closeButton>
+          <Modal.Title id="example-custom-modal-styling-title text-light">
+            {currentSong?.song}
+            <h6>Artist : {currentSong?.artist}</h6>
+          </Modal.Title>
+        </Modal.Header> */}
+        <Modal.Body className="text-light d-flex" style={{alignItems: "center"}} closeButton>
+          <div  className="ms-4">
+            <img src={currentSong?.songImage} alt="songimage" style={{width:"100px"}}/>
+            {/* <h5>{currentSong?.song}</h5>
+            <h6>Artist : {currentSong?.artist}</h6> */}
+          </div>
+          <div className="ms-4">
+            
+            <h5>{currentSong?.song}</h5>
+            <h6>Artist : {currentSong?.artist}</h6>
+          </div>
+          
+          <div className="ms-4 w-100">
+              {/* <audio controls autoPlay className="w-100 mt-3" src={currentSong.audiofile} /> */}
+              {currentSong?.audiofile && (
+                <audio controls autoPlay className="w-75">
+                  <source src={currentSong.audiofile} type="audio/mpeg" />
+                  Your browser does not support the audio element.
+                </audio>
+              )}
+          </div>
+        </Modal.Body>
+        </div>
+      </Modal>
+    
     </>
   );
 };

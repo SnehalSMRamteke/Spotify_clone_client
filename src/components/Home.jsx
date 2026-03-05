@@ -164,7 +164,7 @@ const Home = ({ searchQuery }) => {
                 <div className="card-img-top bg-secondary album-img d-flex align-items-center justify-content-center" style={{ height: 140 }}>
 
                   {/* <img src={`${BASEURL}/vinyl-record-with-album-cover-on-package-music-retro-vintage.jpg`} alt={a?.playlist} width={145} height={140} style={{}} /> */}
-                  <img src={a?.playlistcover} alt={a?.playlist} width={145} height={140} />
+                  <img src={a?.playlistcover} alt={a?.playlist} width={"100%"} height={"100%"} />
 
                 </div>
 

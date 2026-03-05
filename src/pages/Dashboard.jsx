@@ -210,7 +210,7 @@ const Dashboard = () => {
           {/* Top Navbar */}
           <nav className="navbar navbar-dark px-4 sticky-top">
             <input type="text" className="form-control w-50 rounded-pill  border-0 text-white"
-            value={searchquery}  onChange={(e) => setSearchQuery(e.target.value)}  placeholder="Search songs, artists" style={{ backgroundColor: "#ffffff5e"}}  />
+            value={searchquery}  onChange={(e) => setSearchQuery(e.target.value)}  placeholder="Search songs or artists" style={{ backgroundColor: "#ffffff5e"}}  />
 
             {/* <div className="rounded-circle bg-success text-dark fw-bold d-flex align-items-center justify-content-center" style={{ width: 45, height: 45 }}>
                {/* {user?.name.charAt(0).toUpperCase()} /}

@@ -7,6 +7,7 @@ import { RiDeleteBin5Line } from "react-icons/ri";
 import { TbCameraPlus } from "react-icons/tb";
 import { PlaysList, updatePlaylist } from "../api/playlistAPI";
 import './createplaylist.css'
+import { userSongdelete } from "../api/songAPI";
 
 const AllPlaylist = () => {
   
@@ -90,9 +91,9 @@ const AllPlaylist = () => {
       console.log("modal", play.playlist ,play._id) ;
     }
 
-    const deleteUser = async (userId) => {
+    const deleteplaylist = async (songId) => {
       try {
-          const res = await userDelete(userId);
+          const res = await userplaylistdelete(songId);
           console.log(">>>", res.data);
           toast.success( res.data.msg)
           fetchPlaylist();
@@ -138,7 +139,7 @@ const AllPlaylist = () => {
 
                     <td> <Button variant="info" onClick={() => handleShow(a)}> <FaEdit size={23} /> </Button></td>
 
-                    {/* <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteUser(a._id)} size={23}/> </Button></td> */}
+                    <td><Button variant="danger" > <RiDeleteBin5Line onClick={() => deleteplaylist(a._id)} size={23}/> </Button></td>
 
                   </tr>
                 ))}

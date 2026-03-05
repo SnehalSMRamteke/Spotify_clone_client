@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { Button, Form, Modal } from "react-bootstrap";
+import { Button, Form, Modal ,Table } from "react-bootstrap";
 import { FaEdit } from "react-icons/fa";
 import { RiDeleteBin5Line } from "react-icons/ri";
 import { TbCameraPlus } from "react-icons/tb";
@@ -141,7 +141,8 @@ const AllUsers = () => {
           {users.length === 0 ? (
             <p className="text-center text-light">No Users found</p>
           ) : (
-            <table className="table table-bordered table-hover">
+           <div className="table-responsive">
+              <Table responsive bordered hover className="table-users">
               <thead className="table-primary">
                 <tr>
                   <th>#</th>
@@ -170,7 +171,8 @@ const AllUsers = () => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+           </Table>
+           </div>
           )}
         </div>
       </div>

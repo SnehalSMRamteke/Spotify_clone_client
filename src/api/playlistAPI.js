@@ -22,6 +22,11 @@ export const updatePlaylist = (id,data)=>{
     return axiosInstance.put(`play/playlists/${id}` , data)
 }
 
+//delete playlist
+export const userplaylistdelete = ( id ,data)=>{
+    return axiosInstance.delete(`play/playlists/${id}` , data)
+}
+
 //get playlist ♥
 export const playlistfav = ()=>{
    return axiosInstance.get(`play/playlistsuser`)
